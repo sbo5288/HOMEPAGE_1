@@ -19,3 +19,30 @@ const font=document.getElementById('font-toggle');font.title='글자 크기 확�
 try{if(localStorage.getItem('evergreen-font')==='large'){document.documentElement.classList.add('large');font.setAttribute('aria-pressed','true')}}catch{}
 font.addEventListener('click',()=>{const large=document.documentElement.classList.toggle('large');font.setAttribute('aria-pressed',String(large));try{localStorage.setItem('evergreen-font',large?'large':'normal')}catch{}});
 const topButton=document.getElementById('to-top');window.addEventListener('scroll',()=>topButton.classList.toggle('show',window.scrollY>400),{passive:true});topButton.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+// Silent, looping home video. Pause on other pages and respect reduced motion.
+(function(){
+ const video=document.getElementById('hero-video');
+ const toggle=document.getElementById('hero-video-toggle');
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let userPaused=reduced.matches;
+ video.muted=true;
+ function update(){
+   const paused=video.paused;
+   toggle.setAttribute('aria-pressed',String(paused));
+   toggle.setAttribute('aria-label',paused?'배경 영상 재생':'배경 영상 일시정지');
+   toggle.innerHTML=paused?'<span aria-hidden="true">▶</span> 영상 재생':'<span aria-hidden="true">Ⅱ</span> 영상 일시정지';
+ }
+ function sync(){
+   if(document.getElementById('home').hidden||document.hidden||userPaused){video.pause();update();return;}
+   video.play().catch(update);
+ }
+ toggle.addEventListener('click',()=>{userPaused=!video.paused;sync();});
+ video.addEventListener('play',update);
+ video.addEventListener('pause',update);
+ video.addEventListener('error',()=>{toggle.hidden=true;});
+ window.addEventListener('hashchange',sync);
+ document.addEventListener('visibilitychange',sync);
+ reduced.addEventListener('change',()=>{userPaused=reduced.matches;sync();});
+ sync();
+})();
