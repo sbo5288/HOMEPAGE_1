@@ -96,3 +96,7 @@
 .hero-video-toggle:hover{background:#12372a}
 .hero-video-toggle:focus-visible{outline:2px solid #d4e7a7;outline-offset:3px}
 @media(max-width:740px){.hero-video{object-position:61% center}.hero-video-tools{right:16px;bottom:47px;gap:6px}.hero-video-tools>span{display:none}.hero-video-toggle{font-size:.7rem}}
+
+/* Welfare card: preserve the full supplied card image in the existing art panel. */
+.welfare-card-photo{display:block;width:min(84%,370px);height:auto;max-height:234px;object-fit:contain;border-radius:12px;box-shadow:0 14px 32px #26432742}
+.welfare-hero .preview-art{padding:20px 0 36px}
